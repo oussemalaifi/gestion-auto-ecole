@@ -1,45 +1,42 @@
-# 🚗 Gestion Clients — Auto-école
+# Gestion des élèves d'une auto-école
 
-Application web de gestion des élèves avec synchronisation automatique vers Excel.
+Une application web pour suivre les élèves, et un fichier Excel qui se met à jour tout seul à chaque modification.
 
-## 📦 Installation
+![Interface de gestion des élèves](docs/apercu.png)
 
-```bash
-pip install fastapi uvicorn openpyxl
+> Les élèves affichés sont fictifs.
+
+## Le problème
+
+Beaucoup de petites structures travaillent dans Excel. L'application garde ce format comme sortie, et remplace la saisie manuelle par une interface avec recherche, filtres et statuts.
+
+## Fonctionnement
+
+```
+Navigateur  →  API FastAPI  →  clients.json  →  clients.xlsx
 ```
 
-## 🚀 Lancement
-
-```bash
-cd gestion_clients
-bash lancer.sh
-```
-
-Puis ouvrir http://localhost:8000 dans le navigateur.
-
-## 🔁 Fonctionnement
-
-| Action sur le site | Résultat Excel |
+| Route | Action |
 |---|---|
-| ✏️ Modifier un client | Ligne mise à jour automatiquement |
-| ➕ Ajouter un client | Nouvelle ligne ajoutée |
-| 🗑️ Supprimer un client | Ligne supprimée |
-| 📊 Télécharger | Fichier `clients_autoecole.xlsx` téléchargé |
+| `GET /clients` | Lister les élèves |
+| `POST /clients` | Ajouter un élève |
+| `PUT /clients/{id}` | Modifier un élève |
+| `DELETE /clients/{id}` | Supprimer un élève |
+| `GET /download-excel` | Télécharger le fichier Excel mis en forme |
 
-## 📁 Fichiers
+## Lancer le projet
 
-- `api.py` — Serveur FastAPI (backend)
-- `frontend/index.html` — Interface web
-- `clients.json` — Base de données locale
-- `clients.xlsx` — Fichier Excel (mis à jour automatiquement)
-- `lancer.sh` — Script de démarrage
-
-## 🏗️ Architecture
-
+```bash
+git clone https://github.com/oussemalaifi/gestion-auto-ecole.git
+cd gestion-auto-ecole
+pip install fastapi uvicorn openpyxl
+uvicorn api:app --port 8000
 ```
-Navigateur (HTML/JS)
-       ↕ API REST (HTTP)
-  FastAPI (api.py)
-       ↕
-  clients.json  →  clients.xlsx (openpyxl)
-```
+
+Puis ouvrir http://localhost:8000. La documentation de l'API est sur `/docs`.
+
+## Limites
+
+Prototype à usage local : pas d'authentification, et un stockage JSON prévu pour un seul utilisateur.
+
+**Stack** : Python, FastAPI, openpyxl, HTML/CSS/JavaScript
