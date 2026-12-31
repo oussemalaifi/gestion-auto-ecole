@@ -1,30 +1,30 @@
-# Gestion des élèves d'une auto-école
+# Driving school manager
 
-Une application web pour suivre les élèves, et un fichier Excel qui se met à jour tout seul à chaque modification.
+A web app to keep track of students, and an Excel file that updates itself with every change. The interface is in French.
 
-![Interface de gestion des élèves](docs/apercu.png)
+![Student management screen](docs/apercu.png)
 
-> Les élèves affichés sont fictifs.
+> The students shown are fictional.
 
-## Le problème
+## The problem
 
-Beaucoup de petites structures travaillent dans Excel. L'application garde ce format comme sortie, et remplace la saisie manuelle par une interface avec recherche, filtres et statuts.
+Many small organisations run on Excel. The app keeps that format as its output, and replaces manual entry with an interface that has search, filters and statuses.
 
-## Fonctionnement
+## How it works
 
 ```
-Navigateur  →  API FastAPI  →  clients.json  →  clients.xlsx
+Browser  →  FastAPI  →  clients.json  →  clients.xlsx
 ```
 
 | Route | Action |
 |---|---|
-| `GET /clients` | Lister les élèves |
-| `POST /clients` | Ajouter un élève |
-| `PUT /clients/{id}` | Modifier un élève |
-| `DELETE /clients/{id}` | Supprimer un élève |
-| `GET /download-excel` | Télécharger le fichier Excel mis en forme |
+| `GET /clients` | List students |
+| `POST /clients` | Add a student |
+| `PUT /clients/{id}` | Edit a student |
+| `DELETE /clients/{id}` | Delete a student |
+| `GET /download-excel` | Download the formatted Excel file |
 
-## Lancer le projet
+## Run it
 
 ```bash
 git clone https://github.com/oussemalaifi/gestion-auto-ecole.git
@@ -33,10 +33,10 @@ pip install fastapi uvicorn openpyxl
 uvicorn api:app --port 8000
 ```
 
-Puis ouvrir http://localhost:8000. La documentation de l'API est sur `/docs`.
+Then open http://localhost:8000. The API documentation is at `/docs`.
 
-## Limites
+## Limits
 
-Prototype à usage local : pas d'authentification, et un stockage JSON prévu pour un seul utilisateur.
+This is a prototype for local use. It has no authentication, and its JSON storage is meant for a single user.
 
-**Stack** : Python, FastAPI, openpyxl, HTML/CSS/JavaScript
+**Stack**: Python, FastAPI, openpyxl, HTML/CSS/JavaScript
